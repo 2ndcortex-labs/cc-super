@@ -1,44 +1,17 @@
-# `cc-chauf` — Lightweight Chauffeur Runtime
+# cc-super
 
-> **Auto-synced runtime mirror** of `2ndcortex-labs/labs-cc-dispatch`.
-> Do **not** edit files in this repository manually — all changes are synced automatically from `labs-cc-dispatch` via GitHub Actions.
+Lightweight, read-only runtime workspace for **Super** (Superintendent) sessions (Antigravity & Codex) that lead isolated Railway Claude Code **Crews** (`Roadwork` or `Solo`) across a **Roster**.
 
-## Quick Start (Antigravity or Codex)
+> **Do not edit this repository directly.** It is automatically synced from `2ndcortex-labs/labs-cc-dispatch`.
 
-1. Clone once on your workstation or always-on Mac mini:
+## Quick Start
+
+1. Clone this repo once on your machine (or open it in Codex / Antigravity).
+2. Run preflight once on a fresh machine:
    ```bash
-   git clone https://github.com/2ndcortex-labs/cc-chauf.git
+   ./scripts/super-preflight.sh --roster <roster> --gcp-project <gcp-project-id> --slug <crew-slug>
    ```
-2. Open the `cc-chauf` folder in **Antigravity** or **Codex** (Mac App or CLI).
-   - Both tools automatically ingest `AGENTS.md` and discover `.agents/skills/cc-chauf-drive/SKILL.md`.
-3. Type:
-   > `Pick up <worker-slug>`
+3. Say:
+   > `Super, take the lead on <crew-slug>.`
 
-The Chauffeur bootloader automatically refreshes `cc-chauf`, syncs `<org>/chauf-docs` (`shared/PLAYBOOK.md` + entire `workers/<slug>/` folder), checks Dispatch (`cc-dispatch.<domain>`) and live CC state, and resumes seamlessly.
-
----
-
-## Optional: Running a Chauffeur on Pay-As-You-Go API / OpenRouter
-
-### Codex CLI with OpenRouter (e.g., Gemini 4 Neon or Claude Sonnet)
-Add a custom provider profile to `~/.codex/config.toml`:
-
-```toml
-[model_providers.openrouter]
-name = "OpenRouter"
-base_url = "https://openrouter.ai/api/v1"
-env_key = "OPENROUTER_API_KEY"
-
-[profiles.openrouter]
-model_provider = "openrouter"
-model = "google/gemini-4-neon"
-```
-
-Then run inside `cc-chauf`:
-```bash
-export OPENROUTER_API_KEY="sk-or-v1-..."
-codex --profile openrouter
-```
-
-### Antigravity with a Gemini API Key
-For metered API usage (Google AI Studio / Vertex AI) instead of a consumer Google AI Pro login, configure `GEMINI_API_KEY` per the official Antigravity docs (`https://antigravity.google/docs/install#using-a-gemini-api-key`).
+The Super session automatically hydrates your roster's `super-docs` (`shared/PLAYBOOK.md` + `crews/<slug>/**`), checks CC Dispatch work orders and live crew status, and reports readiness before sending anything to Claude Code.
